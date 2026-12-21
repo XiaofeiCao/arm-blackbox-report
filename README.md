@@ -1,5 +1,7 @@
-# ARM TypeSpec Live Blackbox Coverage Report
+# ARM TypeSpec Live Blackbox Coverage Reports
 
-Live static report: [https://xiaofeicao.github.io/arm-blackbox-report/](https://xiaofeicao.github.io/arm-blackbox-report/)
+- [App Configuration](https://xiaofeicao.github.io/arm-blackbox-report/)
+- [Key Vault](https://xiaofeicao.github.io/arm-blackbox-report/keyvault/)
 
-All live wire examples and traces in this report are sanitized (redacted subscription IDs, resource group names, secrets, and relative TypeSpec paths).
+All live wire examples and traces in these reports are sanitized (redacted subscription IDs, resource group names, secrets, and relative TypeSpec paths).
+
