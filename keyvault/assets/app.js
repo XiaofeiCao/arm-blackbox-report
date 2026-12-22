@@ -199,10 +199,13 @@
   function computeScopeMetrics(services) {
     let totalOps = 0;
     let testedOps = 0;
+    let untestedOps = 0;
     let passedClean = 0;
     let passedMismatch = 0;
     let blocked = 0;
     let failed = 0;
+    let testedBlocked = 0;
+    let testedPending = 0;
     let totalDisc = 0;
     let blockingDisc = 0;
     let warningDisc = 0;
@@ -223,6 +226,7 @@
     for (const s of services) {
       totalOps += s.apiCoverage.totalOperations;
       testedOps += s.apiCoverage.testedOperations;
+      untestedOps += s.apiCoverage.untestedOperations;
       passedClean += s.apiCoverage.passedClean;
       passedMismatch += s.apiCoverage.passedWithMismatch;
       blocked += s.apiCoverage.blocked;
@@ -232,6 +236,14 @@
       warningDisc += s.discrepancySummary.warning;
       examples += s.generatedExamplesCount;
       oavCompleteExamples += Number(s.oavCompleteExamplesCount) || 0;
+      for (const op of s.operations || []) {
+        const directlyTested =
+          Number(op.attempts) > 0 ||
+          (Array.isArray(op.wireAttempts) && op.wireAttempts.length > 0);
+        if (!directlyTested) continue;
+        if (op.status === "blocked") testedBlocked++;
+        if (op.status === "pending" || op.status === "skipped") testedPending++;
+      }
 
       const p = s.parameterCoverage;
       reqTotal += p.requiredTotal;
@@ -250,11 +262,15 @@
       serviceCount: services.length,
       totalOps,
       testedOps,
+      untestedOps,
       apiPct: pct(testedOps, totalOps),
+      passPct: testedOps === 0 ? 0 : pct(passedClean, testedOps),
       passedClean,
       passedMismatch,
       blocked,
       failed,
+      testedBlocked,
+      testedPending,
       paramTotal,
       paramEx,
       paramPct: pct(paramEx, paramTotal),
@@ -341,6 +357,11 @@
                 <div class="mini-metric-sub">${Number(svc.apiCoverage.testedOperations) || 0} / ${Number(svc.apiCoverage.totalOperations) || 0} ops</div>
               </div>
               <div class="mini-metric">
+                <div class="mini-metric-label">API Pass Rate</div>
+                <div class="mini-metric-val">${clampPct(svc.apiCoverage.passRatePercent)}%</div>
+                <div class="mini-metric-sub">${Number(svc.apiCoverage.passedClean) || 0} / ${Number(svc.apiCoverage.testedOperations) || 0} tested</div>
+              </div>
+              <div class="mini-metric">
                 <div class="mini-metric-label">Param Coverage</div>
                 <div class="mini-metric-val">${clampPct(svc.parameterCoverage.percent)}%</div>
                 <div class="mini-metric-sub">Req ${clampPct(svc.parameterCoverage.requiredPercent)}% · Opt ${clampPct(svc.parameterCoverage.optionalPercent)}%</div>
@@ -397,11 +418,22 @@
         <div class="kpi-label">API Operation Coverage</div>
         <div class="kpi-value">${clampPct(metrics.apiPct)}%</div>
         <div class="kpi-detail">
-          <strong>${metrics.testedOps} / ${metrics.totalOps}</strong> operations
-          (Clean: ${metrics.passedClean} · Mismatch: ${metrics.passedMismatch} · Blocked: ${metrics.blocked})
+          <strong>${metrics.testedOps} / ${metrics.totalOps}</strong> directly tested
+          · Untested: ${metrics.untestedOps}
         </div>
         <div class="progress-track">
           <div class="progress-fill green" style="width: ${clampPct(metrics.apiPct)}%"></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">API Pass Rate</div>
+        <div class="kpi-value">${clampPct(metrics.passPct)}%</div>
+        <div class="kpi-detail">
+          <strong>${metrics.passedClean} / ${metrics.testedOps}</strong> tested operations passed cleanly
+          (Mismatch: ${metrics.passedMismatch} · Failed: ${metrics.failed} · Tested blocked: ${metrics.testedBlocked} · Tested pending: ${metrics.testedPending})
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill green" style="width: ${clampPct(metrics.passPct)}%"></div>
         </div>
       </div>
       <div class="kpi-card">

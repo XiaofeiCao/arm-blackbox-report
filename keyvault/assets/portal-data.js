@@ -1,11 +1,14 @@
 window.__ARM_BLACKBOX_PORTAL_DATA__ = {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-22T06:23:36.994Z",
+  "generatedAt": "2026-12-22T07:15:24.621Z",
   "portfolioSummary": {
     "totalServices": 1,
     "totalOperations": 48,
-    "testedOperations": 42,
-    "apiCoveragePercent": 87.5,
+    "testedOperations": 44,
+    "untestedOperations": 4,
+    "apiCoveragePercent": 91.7,
+    "passedCleanOperations": 32,
+    "apiPassRatePercent": 72.7,
     "parameterCoverage": {
       "total": 514,
       "exercised": 227,
@@ -35,9 +38,9 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
         }
       }
     },
-    "totalDiscrepancies": 14,
+    "totalDiscrepancies": 12,
     "blockingDiscrepancies": 3,
-    "warningDiscrepancies": 11,
+    "warningDiscrepancies": 9,
     "totalGeneratedExamples": 42,
     "oavCompleteExamples": 30
   },
@@ -56,15 +59,17 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
       "armBaseUrl": "https://management.azure.com",
       "specRelativeDir": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
       "githubSpecUrl": "https://github.com/Azure/azure-rest-api-specs/tree/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
-      "testedAt": "2026-12-22T06:23:36.491Z",
+      "testedAt": "2026-12-22T07:15:24.332Z",
       "region": "eastus2",
       "rgCleanupStatus": "deleted",
       "apiCoverage": {
         "totalOperations": 48,
-        "testedOperations": 42,
-        "coveragePercent": 87.5,
-        "passedClean": 31,
-        "passedWithMismatch": 11,
+        "testedOperations": 44,
+        "untestedOperations": 4,
+        "coveragePercent": 91.7,
+        "passRatePercent": 72.7,
+        "passedClean": 32,
+        "passedWithMismatch": 10,
         "failedServiceError": 2,
         "blocked": 4,
         "pending": 0
@@ -99,15 +104,14 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
         }
       },
       "discrepancySummary": {
-        "total": 14,
+        "total": 12,
         "blocking": 3,
-        "warning": 11,
+        "warning": 9,
         "info": 0,
         "byRule": {
           "SCHEMA-REQUEST-REJECTED": 5,
           "LRO-HEADER-DRIFT": 1,
           "SCHEMA-RESPONSE-DRIFT": 4,
-          "ROUNDTRIP-MUTABILITY-DRIFT": 2,
           "LRO-UNDECLARED": 2
         },
         "byCategory": {
@@ -115,7 +119,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           "Undocumented API Behaviors": 5,
           "Inconsistency Between API Behavior and API Spec": 6,
           "Published API or API Spec Is Not Public Facing": 0,
-          "Gaps in API Design": 3
+          "Gaps in API Design": 1
         }
       },
       "generatedExamplesCount": 42,
@@ -528,56 +532,6 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           "serviceId": "microsoft.keyvault::2026-06-01-preview::48f09746",
           "providerNamespace": "Microsoft.KeyVault",
           "apiVersion": "2026-06-01-preview",
-          "ruleId": "ROUNDTRIP-MUTABILITY-DRIFT",
-          "category": "Gaps in API Design",
-          "severity": "warning",
-          "operationId": "Secrets_CreateOrUpdate",
-          "sourceLabel": "Secret.tsp:54",
-          "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L54",
-          "sourceRefs": [
-            {
-              "role": "operation",
-              "symbol": "Secrets_CreateOrUpdate",
-              "sourceLabel": "Secret.tsp:54",
-              "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L54",
-              "snippet": {
-                "startLine": 53,
-                "highlightLine": 54,
-                "lines": [
-                  "  @armResourceCreateOrUpdate(Secret)",
-                  "  createOrUpdate is Azure.ResourceManager.Foundations.ArmCreateOperation\u003c",
-                  "    ResourceInstanceParameters\u003c",
-                  "      Secret,",
-                  "      Azure.ResourceManager.Foundations.DefaultBaseParameters\u003cSecret\u003e",
-                  "    \u003e,",
-                  "    SecretCreateOrUpdateParameters,",
-                  "    Response = ArmResponse\u003cSecret\u003e | ArmResourceCreatedSyncResponse\u003cSecret\u003e,",
-                  "    ErrorResponse = CloudError",
-                  "  \u003e;"
-                ]
-              }
-            }
-          ],
-          "summary": "Writable non-secret property(ies) [properties.value] sent in PUT were absent from the resource representation returned by the service.",
-          "specExpectation": "Writable properties without x-ms-mutability: [\"create\", \"update\"]-only/secret semantics should round-trip in GET/PUT responses.",
-          "actualWireBehavior": "Properties omitted in response: [properties.value].",
-          "evidence": {
-            "droppedProperties": [
-              "properties.value"
-            ]
-          },
-          "wireEvidenceRefs": [
-            {
-              "attemptId": "attempt-27",
-              "exchangeIndex": 0,
-              "step": "initial"
-            }
-          ]
-        },
-        {
-          "serviceId": "microsoft.keyvault::2026-06-01-preview::48f09746",
-          "providerNamespace": "Microsoft.KeyVault",
-          "apiVersion": "2026-06-01-preview",
           "ruleId": "SCHEMA-RESPONSE-DRIFT",
           "category": "Inconsistency Between API Behavior and API Spec",
           "severity": "warning",
@@ -664,47 +618,6 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           "wireEvidenceRefs": [
             {
               "attemptId": "attempt-28",
-              "exchangeIndex": 0,
-              "step": "initial"
-            }
-          ]
-        },
-        {
-          "serviceId": "microsoft.keyvault::2026-06-01-preview::48f09746",
-          "providerNamespace": "Microsoft.KeyVault",
-          "apiVersion": "2026-06-01-preview",
-          "ruleId": "ROUNDTRIP-MUTABILITY-DRIFT",
-          "category": "Gaps in API Design",
-          "severity": "warning",
-          "operationId": "Secrets_Get",
-          "sourceLabel": "Secret.tsp:48",
-          "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L48",
-          "sourceRefs": [
-            {
-              "role": "operation",
-              "symbol": "Secrets_Get",
-              "sourceLabel": "Secret.tsp:48",
-              "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L48",
-              "snippet": {
-                "startLine": 48,
-                "highlightLine": 48,
-                "lines": [
-                  "  get is ArmResourceRead\u003cSecret, Error = CloudError\u003e;"
-                ]
-              }
-            }
-          ],
-          "summary": "Writable non-secret property(ies) [properties.value] sent in PUT were absent from the resource representation returned by the service.",
-          "specExpectation": "Writable properties without x-ms-mutability: [\"create\", \"update\"]-only/secret semantics should round-trip in GET/PUT responses.",
-          "actualWireBehavior": "Properties omitted in response: [properties.value].",
-          "evidence": {
-            "droppedProperties": [
-              "properties.value"
-            ]
-          },
-          "wireEvidenceRefs": [
-            {
-              "attemptId": "attempt-31",
               "exchangeIndex": 0,
               "step": "initial"
             }
@@ -13123,9 +13036,9 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "path",
               "required": true,
               "type": "string",
-              "secret": false,
+              "secret": true,
               "exercised": true,
-              "sampleValue": "bbxmhsm-e19e0d"
+              "sampleValue": "\u003credacted\u003e"
             },
             {
               "name": "keyName",
@@ -14791,7 +14704,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           },
           "sourceLabel": "Secret.tsp:54",
           "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L54",
-          "discrepancyCount": 2,
+          "discrepancyCount": 1,
           "parameterStats": {
             "total": 11,
             "exercised": 9,
@@ -14881,9 +14794,9 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "body",
               "required": false,
               "type": "string",
-              "secret": false,
+              "secret": true,
               "exercised": true,
-              "sampleValue": "arm-blackbox-synthetic-value"
+              "sampleValue": "\u003credacted\u003e"
             },
             {
               "name": "properties.contentType",
@@ -15019,7 +14932,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
                         "purpose": "arm-blackbox"
                       },
                       "properties": {
-                        "value": "arm-blackbox-synthetic-value",
+                        "value": "\u003credacted\u003e",
                         "contentType": "text/plain",
                         "attributes": {
                           "enabled": true
@@ -15882,7 +15795,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "path",
               "required": true,
               "type": "string",
-              "secret": false,
+              "secret": true,
               "exercised": false
             },
             {
@@ -16759,7 +16672,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           "scope": "resourceGroup",
           "isLroDeclared": false,
           "isPageable": false,
-          "status": "passed_with_mismatch",
+          "status": "passed",
           "attempts": 1,
           "lastHttpStatus": 200,
           "observedLro": {
@@ -16768,7 +16681,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
           },
           "sourceLabel": "Secret.tsp:48",
           "githubSourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Secret.tsp#L48",
-          "discrepancyCount": 1,
+          "discrepancyCount": 0,
           "parameterStats": {
             "total": 13,
             "exercised": 5,
@@ -16897,7 +16810,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "body",
               "required": false,
               "type": "unknown",
-              "secret": false,
+              "secret": true,
               "exercised": false
             },
             {
@@ -18770,9 +18683,9 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "body",
               "required": false,
               "type": "string",
-              "secret": false,
+              "secret": true,
               "exercised": true,
-              "sampleValue": "arm-blackbox-synthetic-value-updated"
+              "sampleValue": "\u003credacted\u003e"
             },
             {
               "name": "properties.contentType",
@@ -18910,7 +18823,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
                         "phase": "updated"
                       },
                       "properties": {
-                        "value": "arm-blackbox-synthetic-value-updated",
+                        "value": "\u003credacted\u003e",
                         "contentType": "application/octet-stream",
                         "attributes": {
                           "enabled": true
@@ -19345,7 +19258,7 @@ window.__ARM_BLACKBOX_PORTAL_DATA__ = {
               "in": "path",
               "required": true,
               "type": "string",
-              "secret": false,
+              "secret": true,
               "exercised": false
             },
             {
